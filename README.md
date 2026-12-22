@@ -2,7 +2,17 @@
 
 A small, tested TypeScript engine for comparing the all-in cost of converting a large amount of money across different routes.
 
-It is the calculation core of FX Comparison, a private demo web app. This repository holds the engine only: the app's screens, bank-rate feeds and AI assistant are not included.
+It is for people who need to decide where to convert, such as a finance or treasury team, and for developers who want a worked example of money arithmetic with its assumptions written down.
+
+This repository is the calculation core of a private demo web app. The app's screens, bank-rate feeds and AI assistant are not included.
+
+**Status:** version 0.1.0, a reference implementation with 16 tests and a type check. It is shared as-is and is not on npm.
+
+**Worth a look:**
+
+- [`src/core/route.ts`](src/core/route.ts) reports a broken route as an error on that route instead of failing the whole comparison.
+- [`src/core/consensus.ts`](src/core/consensus.ts) rejects outlying rates, and returns no number when every source is rejected.
+- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) gives each formula with a worked case and lists the limitations.
 
 > **Demo and educational use only. Not financial advice. No affiliation with any bank or provider. Rates may be stale.**
 > Nothing here is an offer to convert or transfer money, and the engine never moves money. Bank and provider names, where they appear in your own data, belong to their owners.
@@ -20,11 +30,12 @@ Provider quotes (bank board rates, dealer quotes, comparison-site quotes) are **
 
 ## Quick start
 
-Requires Node 22.6+ (it runs the TypeScript directly; tests pass on Node 22 and 24).
+Requires Node 22.18 or later, which runs the TypeScript directly.
 
 ```sh
 npm install
 npm test
+npm run typecheck
 npm run example
 ```
 
