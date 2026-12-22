@@ -10,8 +10,8 @@ This repository is the calculation core of a private demo web app. The app's scr
 
 **Worth a look:**
 
-- [`src/core/route.ts`](src/core/route.ts) reports a broken route as an error on that route, so the other routes still compare.
-- [`src/core/consensus.ts`](src/core/consensus.ts) returns no number when the sources cannot confirm one.
+- [`src/core/route.ts`](src/core/route.ts) reports a broken route as an error on that route instead of failing the whole comparison.
+- [`src/core/consensus.ts`](src/core/consensus.ts) rejects outlying rates, and returns no number when every source is rejected.
 - [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) gives each formula with a worked case and lists the limitations.
 
 > **Demo and educational use only. Not financial advice. No affiliation with any bank or provider. Rates may be stale.**
